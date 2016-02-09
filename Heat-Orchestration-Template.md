@@ -75,3 +75,18 @@ parameters:
     description: Password to be used for database
     hidden: true
 ```
+
+## Restricting user input
+
+There could be cases where we would want users to input values that are restricted. Let us say a nova instance should have at the least `m1.medium` as the flavor. You don't want to permit users inputing a flavor below `m1.medium`. Higher flavors are fine. This is how you do it. 
+
+```
+parameters:
+  instance_type:
+    type: string
+    label: Instance Type
+    description: Type of instance (flavor) to be used
+    constraints:
+      - allowed_values: [ m1.medium, m1.large, m1.xlarge ]
+        description: Value must be one of m1.medium, m1.large or m1.xlarge.
+```
