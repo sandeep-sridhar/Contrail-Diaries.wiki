@@ -16,29 +16,29 @@ The most basic heat template is here. This template below can be used to deploy 
 
 This is hard-coding which is not a preferred way in today's world. We need to be able to pass the key-value pairs dynamically ( values rather ). So, here is how you do it. 
 
-heat_template_version: 2015-04-30
+    heat_template_version: 2015-04-30
 
-`description: Simple template to deploy a single compute instance`
+description: Simple template to deploy a single compute instance
 
-`parameters:`
-  `key_name:`
-    `type: string`
-    `label: Key Name`
-    `description: Name of key-pair to be used for compute instance`
-  `image_id:`
-    `type: string`
-    `label: Image ID`
-    `description: Image to be used for compute instance`
-  `instance_type:`
-    `type: string`
-    `label: Instance Type`
-    `description: Type of instance (flavor) to be used`
+```parameters:
+  key_name:
+    type: string
+    label: Key Name
+    description: Name of key-pair to be used for compute instance
+  image_id:
+    type: string
+    label: Image ID
+    description: Image to be used for compute instance
+  instance_type:
+    type: string
+    label: Instance Type
+    description: Type of instance (flavor) to be used
 
-`resources:`
-  `my_instance:`
-    `type: OS::Nova::Server`
-    `properties:`
-      `key_name: { get_param: key_name }`
-      `image: { get_param: image_id }`
-      `flavor: { get_param: instance_type }`
-
+resources:
+  my_instance:
+    type: OS::Nova::Server
+    properties:
+      key_name: { get_param: key_name }
+      image: { get_param: image_id }
+      flavor: { get_param: instance_type }
+```
