@@ -2,17 +2,17 @@ Welcome to the Heat-Orchestration-Template wiki!
 
 The most basic heat template is here. This template below can be used to deploy a single compute instance. 
 
-heat_template_version: 2015-04-30
+    heat_template_version: 2015-04-30
 
-description: Simple template to deploy a single compute instance
+    description: Simple template to deploy a single compute instance
 
-resources:
-  my_instance:
-    type: OS::Nova::Server
-    properties:
-      key_name: my_key
-      image: F18-x86_64-cfntools
-      flavor: m1.small
+    resources:
+      my_instance:
+        type: OS::Nova::Server
+        properties:
+          key_name: my_key
+          image: F18-x86_64-cfntools
+          flavor: m1.small
 
 This is hard-coding which is not a preferred way in today's world. We need to be able to pass the key-value pairs dynamically ( values rather ). So, here is how you do it. 
 
