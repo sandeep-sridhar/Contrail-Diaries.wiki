@@ -1,6 +1,14 @@
 Welcome to the Heat-Orchestration-Template wiki!
 
-## Basic heat template 
+# Heat - What is it ?
+
+It is a template that describes the infrastructure for a cloud application. There are three building blocks of Heat module.
+
+* heat-client : A cli utility that communicates with heat-api module to run heat api.
+* heat-api: Provides openstack native REST APIs that processes the api requests by sending them to heat-engine through RPCs.
+* heat-engine: Responsible for launching the heat templates and giving necessary events back to the consumer.
+
+# Basic heat template 
 
 This template below can be used to deploy a single compute instance. 
 
