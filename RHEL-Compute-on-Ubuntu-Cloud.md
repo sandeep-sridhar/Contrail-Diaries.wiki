@@ -395,7 +395,8 @@ Warning novarc not sourced
 
 You can use the following command to force a VM instance to be spawned on the RHEL Compute Node.
 
-```nova boot --image c2eaa8d9-e056-476d-923b-e22228869287 --flavor m1.medium --availability-zone nova:contrail77.juniper.net ubuntuC
+```
+nova boot --image c2eaa8d9-e056-476d-923b-e22228869287 --flavor m1.medium --availability-zone nova:contrail77.juniper.net ubuntuC
 ```
 
 nova-compute.log might show a stack trace like below \:
@@ -409,6 +410,8 @@ nova-compute.log might show a stack trace like below \:
 
 This is due to the mismatch in between the oslo messaging packages used by nova-compute on RHEL and nova on CFGM. To fix this issue, we can force install oslo messaging packages on all servers \:
 
+```
 pip install --force-reinstall oslo.messaging==1.4.1
+```
 
 This should be followed by reboot of the nodes. Once the nodes are back up and running, you can try spawning instances on the newly added RHEL compute to see if it is successful.
