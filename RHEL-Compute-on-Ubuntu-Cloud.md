@@ -36,12 +36,13 @@ Linux contrail77.juniper.net 3.10.0-229.el7.x86_64 #1 SMP Thu Jan 29 18:37:38 ES
 On the RHEL node \:
 
 ```
-[root@localhost ~]# subscription-manager register --username <user> --password <pwd>
+[root@contrail77 ~]# subscription-manager register --username <user> --password <pwd>
 The system has been registered with ID: e62c1cb5-6f47-47c3-84ce-043f21d45bfe
 
-root@andyw-RHEL-Contrail3 ~]# subscription-manager register --username YYYYYYY --password XXXXXXX
+root@contrail77 ~]# subscription-manager register --username YYYYYYY --password XXXXXXX
 The system has been registered with ID: bccddb70-ce29-4229-b894-f3edb10dc44e
-[root@andyw-RHEL-Contrail3 ~]# subscription-manager list --available
+
+[root@contrail77 ~]# subscription-manager list --available
 +-------------------------------------------+
     Available Subscriptions
 +-------------------------------------------+
@@ -101,49 +102,57 @@ Subscription Type:   Standard
 Ends:                04/28/2016
 System Type:         Virtual
 
-[root@andyw-RHEL-Contrail3 ~]# subscription-manager subscribe --pool=8a85f9814d46867a014d58249ddd5589
+Note: The pool id from the output above should be used in the below commands.
+
+[root@contrail77 ~]# subscription-manager subscribe --pool=8a85f9814d46867a014d58249ddd5589
 Successfully attached a subscription for: Red Hat Enterprise Linux OpenStack Platform Self-Supported Business Partner NFR
-[root@andyw-RHEL-Contrail3 ~]# subscription-manager attach --pool 8a85f9814d46867a014d58249ddd5589
+
+[root@contrail77 ~]# subscription-manager attach --pool 8a85f9814d46867a014d58249ddd5589
 This unit has already had the subscription matching pool ID '8a85f9814d46867a014d58249ddd5589' attached.
-[root@andyw-RHEL-Contrail3 ~]# subscription-manager repos --enable=rhel-7-server-extras-rpms
+
+[root@contrail77 ~]# subscription-manager repos --enable=rhel-7-server-extras-rpms
 Repository 'rhel-7-server-extras-rpms' is enabled for this system.
-[root@andyw-RHEL-Contrail3 ~]# subscription-manager repos --enable=rhel-7-server-optional-rpms
+
+[root@contrail77 ~]# subscription-manager repos --enable=rhel-7-server-optional-rpms
 Repository 'rhel-7-server-optional-rpms' is enabled for this system.
-[root@andyw-RHEL-Contrail3 ~]# subscription-manager repos --enable=rhel-7-server-rpms
+
+[root@contrail77 ~]# subscription-manager repos --enable=rhel-7-server-rpms
 Repository 'rhel-7-server-rpms' is enabled for this system.
-[root@andyw-RHEL-Contrail3 ~]# subscription-manager repos --enable=rhel-7-server-openstack-6.0-rpms
+
+[root@contrail77 ~]# subscription-manager repos --enable=rhel-7-server-openstack-6.0-rpms
 Repository 'rhel-7-server-openstack-6.0-rpms' is enabled for this system.
-[root@andyw-RHEL-Contrail3 ~]# rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+
+[root@contrail77 ~]# rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
 Retrieving http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
 warning: /var/tmp/rpm-tmp.yvaSkh: Header V4 RSA/SHA1 Signature, key ID 4bd6ec30: NOKEY
 Preparing...                          ################################# [100%]
 Updating / installing...
    1:puppetlabs-release-7-11          ################################# [100%]
 
-[root@localhost ~]# cd /etc/yum.repos.d/
+[root@contrail77 ~]# cd /etc/yum.repos.d/
 
-[root@localhost yum.repos.d]# ls
+[root@contrail77 yum.repos.d]# ls
 redhat.repo
 
-[root@localhost yum.repos.d]# rm -rf /var/cache/yum/*
+[root@contrail77 yum.repos.d]# rm -rf /var/cache/yum/*
 
-[root@localhost yum.repos.d]# yum install wget
+[root@contrail77 yum.repos.d]# yum install wget
 Loaded plugins: product-id, subscription-manager
 This system is registered to Red Hat Subscription Management, but is not receiving updates. You can use subscription-manager to assign subscriptions.
 There are no enabled repos.
  Run "yum repolist all" to see the repos you have.
  You can enable repos with yum-config-manager --enable <repo>
-[root@localhost yum.repos.d]# yum repolist all
+[root@contrail77 yum.repos.d]# yum repolist all
 Loaded plugins: product-id, subscription-manager
 This system is registered to Red Hat Subscription Management, but is not receiving updates. You can use subscription-manager to assign subscriptions.
 repolist: 0
 
-[root@localhost yum.repos.d]# subscription-manager attach --auto
+[root@contrail77 yum.repos.d]# subscription-manager attach --auto
 Installed Product Current Status:
 Product Name: Red Hat Enterprise Linux Server
 Status:       Subscribed
 
-[root@localhost yum.repos.d]# yum repolist all
+[root@contrail77 yum.repos.d]# yum repolist all
 Loaded plugins: product-id, subscription-manager
 rhel-7-server-rpms                                                                                                                      | 3.7 kB  00:00:00
 rhel-7-server-rt-beta-rpms                                                                                                              | 3.8 kB  00:00:00
@@ -300,7 +309,7 @@ rhel-x86_64-server-7-mrg-messaging-2-rpms/x86_64                 Red Hat Enterpr
 rhel-x86_64-server-7-mrg-messaging-2-source-rpms/x86_64          Red Hat Enterprise MRG Messaging 2 for RHEL 7 (Source RPMs)                    disabled
 repolist: 10,437
 
-[root@localhost yum.repos.d]# wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
+[root@contrail77 yum.repos.d]# wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
 --2016-02-16 16:58:57--  http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm
 Resolving dl.fedoraproject.org (dl.fedoraproject.org)... 209.132.181.26, 209.132.181.27, 209.132.181.25, ...
 Connecting to dl.fedoraproject.org (dl.fedoraproject.org)|209.132.181.26|:80... connected.
@@ -312,22 +321,28 @@ Saving to: ‘epel-release-7-5.noarch.rpm’
 
 2016-02-16 16:58:58 (65.7 KB/s) - ‘epel-release-7-5.noarch.rpm’ saved [14524/14524]
 
-[root@localhost yum.repos.d]# rpm -Uvh epel-release-7*.rpm
+[root@contrail77 yum.repos.d]# rpm -Uvh epel-release-7*.rpm
 warning: epel-release-7-5.noarch.rpm: Header V3 RSA/SHA256 Signature, key ID 352c64e5: NOKEY
 Preparing...                          ################################# [100%]
 Updating / installing...
    1:epel-release-7-5                 ################################# [100%]
-[root@localhost yum.repos.d]# subscription-manager list --available
+
+[root@contrail77 yum.repos.d]# subscription-manager list --available
 No available subscription pools to list
-[root@localhost yum.repos.d]# subscription-manager repos --enable=rhel-7-server-extras-rpms
+
+[root@contrail77 yum.repos.d]# subscription-manager repos --enable=rhel-7-server-extras-rpms
 dRepository 'rhel-7-server-extras-rpms' is enabled for this system.
-[root@localhost yum.repos.d]# subscription-manager repos --enable=rhel-7-server-optional-rpms
+
+[root@contrail77 yum.repos.d]# subscription-manager repos --enable=rhel-7-server-optional-rpms
 Repository 'rhel-7-server-optional-rpms' is enabled for this system.
-[root@localhost yum.repos.d]# subscription-manager repos --enable=rhel-7-server-rpms
+
+[root@contrail77 yum.repos.d]# subscription-manager repos --enable=rhel-7-server-rpms
 Repository 'rhel-7-server-rpms' is enabled for this system.
-[root@localhost yum.repos.d]# subscription-manager repos --enable=rhel-7-server-openstack-6.0-rpms
+
+[root@contrail77 yum.repos.d]# subscription-manager repos --enable=rhel-7-server-openstack-6.0-rpms
 Repository 'rhel-7-server-openstack-6.0-rpms' is enabled for this system.
-[root@localhost yum.repos.d]# rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+
+[root@contrail77 yum.repos.d]# rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
 Retrieving http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
 warning: /var/tmp/rpm-tmp.vhV0Gq: Header V4 RSA/SHA1 Signature, key ID 4bd6ec30: NOKEY
 Preparing...                          ################################# [100%]
@@ -335,14 +350,13 @@ Updating / installing...
    1:puppetlabs-release-7-11          ################################# [100%]
 ```
 
-Run setup.sh
+On RHEL Compute Node :
 
-> scp /path/to/contrail-install-packages-2.21-95~juno.el7.noarch.rpm /tmp
-> yum —disablerepo=* localinstall /tmp/contrail-install-packages-2.21-95~juno.el7.noarch.rpm			 Don’t copy and paste.  Need to type.
-> cd /opt/contrail/contrail_packages; ./setup.sh
+[root@contrail77 yum.repos.d]# yum --disablerepo=* localinstall /tmp/contrail-install-packages-2.21-95~juno.el7.noarch.rpm			 
+[root@contrail77 yum.repos.d]# cd /opt/contrail/contrail_packages; ./setup.sh
 
 
-On Control node
-> Modify the testbed.py to add new node
-> fab add_vrouter_node:root@172.27.169.96
+On CFGM Node :
 
+1. Modify the testbed to include the new RHEL Compute information.
+2. fab add_vrouter_node:root@10.204.74.77
