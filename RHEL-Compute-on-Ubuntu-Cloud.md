@@ -1,4 +1,7 @@
+
 ## How to add a RHEL Compute Node to an existing Ubuntu Cloud:
+
+** This procedure below should not be tried on production environments. If in doubt, contact JTAC or the author **
 
 The Ubuntu Cloud had the following nodes 
 
@@ -350,13 +353,62 @@ Updating / installing...
    1:puppetlabs-release-7-11          ################################# [100%]
 ```
 
-On RHEL Compute Node :
+## On RHEL Compute Node :
 
 [root@contrail77 yum.repos.d]# yum --disablerepo=* localinstall /tmp/contrail-install-packages-2.21-95~juno.el7.noarch.rpm			 
 [root@contrail77 yum.repos.d]# cd /opt/contrail/contrail_packages; ./setup.sh
 
 
-On CFGM Node :
+## On CFGM Node \:
 
 1. Modify the testbed to include the new RHEL Compute information.
 2. fab add_vrouter_node:root@10.204.74.77
+
+## On RHEL Compute Node \:
+
+```
+[root@contrail77 ~]#openstack-config --set /etc/nova/nova.conf DEFAULT network_api_class nova_contrail_vif.contrailvif.ContrailNetworkAPI
+
+[root@contrail77 ~]# service openstack-nova-compute restart
+Redirecting to /bin/systemctl restart  openstack-nova-compute.service
+```
+
+## Verify the status of openstack and contrail services once the add_vrouter_node completes.
+
+```
+[root@contrail77 ~]# contrail-status
+== Contrail vRouter ==
+supervisor-vrouter:           active
+contrail-vrouter-agent        active
+contrail-vrouter-nodemgr      active
+
+[root@contrail77 ~]# openstack-status
+== Nova services ==
+openstack-nova-api:                     inactive  (disabled on boot)
+openstack-nova-compute:                 active
+openstack-nova-network:                 inactive  (disabled on boot)
+openstack-nova-scheduler:               inactive  (disabled on boot)
+== Support services ==
+dbus:                                   active
+Warning novarc not sourced
+```
+
+You can use the following command to force a VM instance to be spawned on the RHEL Compute Node.
+
+```nova boot --image c2eaa8d9-e056-476d-923b-e22228869287 --flavor m1.medium --availability-zone nova:contrail77.juniper.net ubuntuC
+```
+
+nova-compute.log might show a stack trace like below \:
+
+```
+2016-02-18 02:38:00.947 4629 TRACE oslo.messaging.rpc.dispatcher IncompatibleObjectVersion: Version 1.1 of InstanceNUMATopology is not supported
+2016-02-18 02:38:00.947 4629 TRACE oslo.messaging.rpc.dispatcher
+2016-02-18 02:38:00.947 4629 TRACE oslo.messaging.rpc.dispatcher
+2016-02-18 02:39:31.510 4629 WARNING nova.virt.disk.vfs.guestfs [-] Failed to close augeas aug_close: do_aug_close: you must call 'aug-init' first to initialize Augeas
+```
+
+This is due to the mismatch in between the oslo messaging packages used by nova-compute on RHEL and nova on CFGM. To fix this issue, we can force install oslo messaging packages on all servers \:
+
+pip install --force-reinstall oslo.messaging==1.4.1
+
+This should be followed by reboot of the nodes. Once the nodes are back up and running, you can try spawning instances on the newly added RHEL compute to see if it is successful.
