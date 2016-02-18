@@ -1,9 +1,9 @@
 
 ## How to add a RHEL Compute Node to an existing Ubuntu Cloud:
 
-** This procedure below should not be tried on production environments. If in doubt, contact JTAC or the author **
+__This procedure below should not be tried on production environments. If in doubt, contact JTAC or the author.__
 
-The Ubuntu Cloud had the following nodes 
+The Ubuntu Cloud has the following nodes 
 
 ```
 contrail64.juniper.net (cfgm/control/openstack/database/collector)
