@@ -1,0 +1,3 @@
+OpenContrail simplifies ARP flooding by doing ARP Proxy. The vRouter builds the IP to ARP binding table. When vRouter on the compute nodes receives an ARP request for an IP, and if that entry is present in the IP to ARP binding table, vRouter does a proxy ARP. 
+
+In case, if there is no entry and vRouter decides the request should be routed, it will respond with its own MAC address (vRouter MAC Address). Further, when it receives data packets with ARP destination same as vRouter's MAC address, it will do a L3 Routing.  
