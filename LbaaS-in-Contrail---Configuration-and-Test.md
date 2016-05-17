@@ -18,8 +18,8 @@ Use the following steps to create a load balancer in Contrail.
 
 #### Creation of VIP Network.
 
-```neutron net-create vipnet```
-```neutron subnet-create –-name vipsubnet vipnet 20.1.1.0/24```
+```neutron net-create vipnet
+   neutron subnet-create –-name vipsubnet vipnet 20.1.1.0/24```
 
 #### Creation of a pool network.
 
