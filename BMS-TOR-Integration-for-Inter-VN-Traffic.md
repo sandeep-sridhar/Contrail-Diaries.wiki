@@ -50,37 +50,42 @@ This article talks about Inter VN deployment. The topology used in this demo has
 ### On BMS
 Note: eth1 of each BMS is connected to the ovsdb interface of QFX and getting an IP address (through DHCP) from TSN. 
 
-root@contrail-uxv:~#route add -net 60.60.60.0 netmask 255.255.255.0 gw 70.70.70.1
+    root@contrail-uxv:~#route add -net 60.60.60.0 netmask 255.255.255.0 gw 70.70.70.1
 
-root@contrail-X5A:~# route add -net 70.70.70.0 netmask 255.255.255.0 gw 60.60.60.1
+    root@contrail-X5A:~# route add -net 70.70.70.0 netmask 255.255.255.0 gw 60.60.60.1
 
 ### On QFXs
 
-set routing-options static route 0.0.0.0/0 next-hop 10.204.74.254
-set routing-options static route 10.219.31.128/26 next-hop 10.219.31.1
-set routing-options static route 1.1.1.6/32 next-hop 10.219.31.1
+    set routing-options static route 0.0.0.0/0 next-hop 10.204.74.254
+
+    set routing-options static route 10.219.31.128/26 next-hop 10.219.31.1
+
+    set routing-options static route 1.1.1.6/32 next-hop 10.219.31.1
 
 ### On all Contrail TSN
 
 Note: For QFX VTEPs to reach TSN C/D
 
-route add -net 10.219.31.0/26 gw 10.219.31.129
-route add -net 1.1.1.0/24 gw 10.219.31.129
+    route add -net 10.219.31.0/26 gw 10.219.31.129
+    route add -net 1.1.1.0/24 gw 10.219.31.129
 
 ### On all Contrail Controllers/Compute
 
 Note: For BGP 
 
-route add -net 1.1.1.6 netmask 255.255.255.255 gw 10.219.31.160
-route add -net 10.219.31.0/26 gw 10.219.31.129
+    route add -net 1.1.1.6 netmask 255.255.255.255 gw 10.219.31.160
+
+    route add -net 10.219.31.0/26 gw 10.219.31.129
 
 ### On Core Router
 
 Note: Done for this entire topology to work
 
-set routing-options static route 1.1.1.229/32 next-hop 10.219.31.17
-set routing-options static route 1.1.1.230/32 next-hop 10.219.31.18
-set routing-options static route 1.1.1.6/32 next-hop 10.219.31.160
+    set routing-options static route 1.1.1.229/32 next-hop 10.219.31.17
+
+    set routing-options static route 1.1.1.230/32 next-hop 10.219.31.18
+
+    set routing-options static route 1.1.1.6/32 next-hop 10.219.31.160
 
  
 
