@@ -259,7 +259,9 @@ deactivate routing-instances contrail-controller
 
 BMS with IP 70.70.70.5 sends ICMP packets to BMS with IP 60.60.60.5. This is the ICMP echo req captured on BMS interface.
 
+```
 07:06:48.912607 00:1a:a0:0a:b4:87 > 00:00:5e:00:01:01, ethertype IPv4 (0x0800), length 98: 70.70.70.5 > 60.60.60.5: ICMP echo request, id 6623, seq 1, length 64
+```
 
 Notice the dst mac is VRRP MAC which reaches the connected QFX's ovsdb interface. In this case, it would be ge-0/0/46 of QFX5100-229. On QFX5100-229, this is how the ovsdb table looks like:
 
@@ -307,13 +309,60 @@ Please see the IRB MAC below:
 root@custmx> show interfaces irb detail | match Hardware 
   Current address: 64:87:88:5a:ea:e8, Hardware address: 64:87:88:5a:ea:e8
 ```
+
 Here is the packet captured on BMS2 with the IP address 60.60.60.5. It shows the ICMP echo request from BMS1 is coming through the IRB interface.
 
+```
 14:07:01.770864 64:87:88:5a:ea:e8 > 00:1a:a0:0e:30:26, ethertype IPv4 (0x0800), length 98: 70.70.70.5 > 60.60.60.5: ICMP echo request, id 6625, seq 19, length 64
+```
 
 Also, the packet below captured on BMS2 shows the ICMP echo reply going out back with dst mac as VRRP MAC.
 
+```
 14:07:01.770894 00:1a:a0:0e:30:26 > 00:00:5e:00:01:01, ethertype IPv4 (0x0800), length 98: 60.60.60.5 > 70.70.70.5: ICMP echo reply, id 6625, seq 19, length 64
+```
 
-This again goes back to the connected QFX which is QFX-230 in the topology. Per the output below, the  
+This again goes back to the connected QFX which is QFX-230 in the topology. Per the output below, the QFX has a mac route pointing to the loopback of MX again (1.1.1.6)
+
+```
+root@QFX5100-230> show ovsdb mac
+Logical Switch Name: Contrail-26551b98-3c37-4815-b0d7-9dea089fd01b
+  Mac                    IP                 Encapsulation      Vtep
+  Address                Address                               Address
+  ff:ff:ff:ff:ff:ff      0.0.0.0            Vxlan over Ipv4    1.1.1.230
+  00:1a:a0:0e:30:26      0.0.0.0            Vxlan over Ipv4    1.1.1.230
+  00:00:5e:00:01:01      0.0.0.0            Vxlan over Ipv4    1.1.1.6
+  02:07:a2:15:b1:b4      0.0.0.0            Vxlan over Ipv4    10.219.31.158
+  64:87:88:5a:ea:e8      0.0.0.0            Vxlan over Ipv4    1.1.1.6
+  ff:ff:ff:ff:ff:ff      0.0.0.0            Vxlan over Ipv4    10.219.31.156
+
+{master:0}
+```
+
+Therefore, the ICMP echo reply packet reaches the loopback of MX with DIP as 70.70.70.5 and it is sent to BMS1 through IRB.
+
+```
+root@custmx> show route 70.70.70.5
+
+inet.0: 10 destinations, 10 routes (10 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+70.70.70.0/24      *[Static/5] 1d 00:13:58
+                      Discard
+
+_contrail_l3_4_SixtyNetwork.inet.0: 7 destinations, 11 routes (7 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+70.70.70.0/24      *[Direct/0] 1d 00:13:58
+                    > via irb.5
+
+_contrail_l3_5_SeventyNetwork.inet.0: 7 destinations, 11 routes (7 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+70.70.70.0/24      *[Direct/0] 1d 00:13:58
+                    > via irb.5
+                    [Static/5] 1d 00:13:58
+                      Discard
+```
+ 
 
