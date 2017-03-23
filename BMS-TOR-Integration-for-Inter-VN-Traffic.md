@@ -4,7 +4,23 @@ Through ovsdb management QFX exchanges control and statistical information with 
 
 Basically, we support two modes here:
 
-1. Inter VN : This involves communication between a bare-metal server in virtual-network red and a virtual-machine in virtual-network green. 
-2. Intra VN : This involves communication between a bare-metal server in virtual-network red and a virtual-machine in virtual-network red. 
+1. **Inter VN** : This involves communication between a bare-metal server in virtual-network red and a virtual-machine in virtual-network green. 
+2. **Intra VN** : This involves communication between a bare-metal server in virtual-network red and a virtual-machine in virtual-network red. 
 
-This article talks about Inter VN deployment and topology. 
+This article talks about Inter VN deployment. The topology used in this demo has the following:
+
+| Contrail Role  | Mgmt IP | C/D IP |
+| ------------- | ------------- | ------------- |
+| cfgm/control  | 10.204.74.60/24  | 10.219.31.153/26  |
+| cfgm/control  | 10.204.74.64/24  | 10.219.31.154/26  |
+| cfgm/control  | 10.204.74.65/24  | 10.219.31.155/26  |
+| tsn  | 10.204.74.61/24  | 10.219.31.156/26  |
+| tsn  | 10.204.74.66/24  | 10.219.31.157/26  |
+| compute  | 10.204.74.77/24  | 10.219.31.158/26  |
+| tsn  | 10.204.74.100/24  | 10.219.31.159/26  |
+| MX80  | 10.204.74.6/24  | 10.219.31.160/26  |
+
+
+
+
+ 
