@@ -9,6 +9,8 @@ Basically, we support two modes here:
 
 This article talks about Inter VN deployment. The topology used in this demo has the following:
 
+##Contrail Cluster along with GWR
+
 | Contrail Role  | Mgmt IP | C/D IP |
 | ------------- | ------------- | ------------- |
 | cfgm/control  | 10.204.74.60/24  | 10.219.31.153/26  |
@@ -20,7 +22,18 @@ This article talks about Inter VN deployment. The topology used in this demo has
 | tsn  | 10.204.74.100/24  | 10.219.31.159/26  |
 | MX80  | 10.204.74.6/24  | 10.219.31.160/26  |
 
+## TOR Switch 
 
+| Contrail Role  | Mgmt IP | C/D IP |
+| ------------- | ------------- | ------------- |
+| cfgm/control  | 10.204.74.60/24  | 10.219.31.153/26  |
+| cfgm/control  | 10.204.74.64/24  | 10.219.31.154/26  |
 
+## Bare Metal Servers
+
+| Hostname  | Mgmt IP | C/D IP |
+| ------------- | ------------- | ------------- |
+| QFX5100-229  | 10.204.74.229/24  | 10.219.31.17/26  |
+| QFX5100-230  | 10.204.74.230/24  | 10.219.31.18/26  |
 
  
