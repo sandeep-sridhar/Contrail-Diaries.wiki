@@ -9,7 +9,7 @@ Basically, we support two modes here:
 
 This article talks about Inter VN deployment. The topology used in this demo has the following:
 
-##Contrail Cluster along with GWR
+## Contrail Cluster along with GWR
 
 | Contrail Role  | Mgmt IP | C/D IP |
 | ------------- | ------------- | ------------- |
@@ -24,16 +24,17 @@ This article talks about Inter VN deployment. The topology used in this demo has
 
 ## TOR Switch 
 
-| Contrail Role  | Mgmt IP | C/D IP |
-| ------------- | ------------- | ------------- |
-| cfgm/control  | 10.204.74.60/24  | 10.219.31.153/26  |
-| cfgm/control  | 10.204.74.64/24  | 10.219.31.154/26  |
-
-## Bare Metal Servers
-
 | Hostname  | Mgmt IP | C/D IP |
 | ------------- | ------------- | ------------- |
 | QFX5100-229  | 10.204.74.229/24  | 10.219.31.17/26  |
 | QFX5100-230  | 10.204.74.230/24  | 10.219.31.18/26  |
+
+
+## Bare Metal Servers
+
+| Hostname  | eth0 | eth1 |
+| ------------- | ------------- | ------------- |
+| contrail-uxv  | 10.219.31.15/26  | 70.70.70.5/24  |
+| contrail-X5A  | 10.219.31.16/26  | 60.60.60.5/24  |
 
  
