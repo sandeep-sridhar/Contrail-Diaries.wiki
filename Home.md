@@ -1,1 +1,1 @@
-Welcome to the Contrail !
+Welcome to OpenContrail !
