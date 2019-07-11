@@ -2,7 +2,7 @@
 
 ### Topology used in this deployment
 
-![Screenshot_2019-07-10_at_10.10.52_AM](/uploads/19eda81fcebb330a14df14cd5eb3252a/Screenshot_2019-07-10_at_10.10.52_AM.png)
+![](https://git.juniper.net/ssandeep/open-contrail-ssandeep/uploads/19eda81fcebb330a14df14cd5eb3252a/Screenshot_2019-07-10_at_10.10.52_AM.png)
 
 In total, 5 bare-metal servers are used. 
 
