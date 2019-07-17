@@ -4,6 +4,8 @@ Note: contrail-config architecture has evolved over releases with few components
 
 The figure above shows two configuration nodes in HA with various sub-systems. 
 
+<img width="597" alt="Intro_Topology" src="https://user-images.githubusercontent.com/16658725/61348306-bbffe980-a87d-11e9-9bdc-bc109b10d120.png">
+
 ### Step-by-Step details as to how a high-level data in JSON format coming in is converted to a low-level data to be finally consumed by the vRouter
 
 #### Step 1:
