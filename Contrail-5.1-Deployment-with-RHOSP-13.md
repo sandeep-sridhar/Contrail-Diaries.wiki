@@ -278,7 +278,7 @@ set vlans storage_mgmt vlan-id 750
 
 ### Integrated IO Configuration - Intel (R) VT for Direct I/O (IOMMU settings)
 
-![Screenshot_2019-07-10_at_11.51.19_AM](/uploads/9c8c972052ef15afa1da599e8deb38c4/Screenshot_2019-07-10_at_11.51.19_AM.png)
+<img width="804" alt="Integrated_IO_Configuration" src="https://user-images.githubusercontent.com/16658725/61347048-0df24080-a879-11e9-9817-57860b828c0c.png">
 
 ### Login to BMS1 that is supposed to host undercloud-VM and follow the below steps:
 
