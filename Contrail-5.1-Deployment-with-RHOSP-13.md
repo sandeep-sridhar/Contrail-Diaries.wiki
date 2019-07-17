@@ -274,7 +274,7 @@ set vlans storage_mgmt vlan-id 750
 
 ### Processor Configuration - Intel (R) Virtualization 
 
-![Processor_Configuration_BIOS_Intel](/uploads/8f4d54dc9777f1b15261fb69d4ad0b4d/Processor_Configuration_BIOS_Intel.png)
+![Processor_Configuration_BIOS_Intel](https://user-images.githubusercontent.com/16658725/61347103-46921a00-a879-11e9-9f04-2c63fe96e54d.png)
 
 ### Integrated IO Configuration - Intel (R) VT for Direct I/O (IOMMU settings)
 
