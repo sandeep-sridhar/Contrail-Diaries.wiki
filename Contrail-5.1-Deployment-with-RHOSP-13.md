@@ -1119,7 +1119,7 @@ openstack overcloud container image upload --config-file /tmp/contrail_container
 ssh to 10.204.74.133 and 10.204.74.134 and install the packages
 
 ```
-subscription-manager register --username contrail.systems --password Embe1mpls_007
+subscription-manager register --username ABCD --password EFGH
 subscription-manager attach --pool=8a85f99368b9397d01690f03a3ac5fbd
 subscription-manager attach --pool=8a85f99368b9397d01690f03af335fdf
 sudo subscription-manager repos --enable=rhel-7-fast-datapath-rpms
