@@ -285,6 +285,102 @@ set routing-options static route 2.2.2.241/32 next-hop 192.168.90.1
 
 ## MAC Learning on VM 40.40.40.3 when the BMS 40.40.40.100 is pinged.
 
-From the topology, 40.40.40.3 is hosted on compute 192.168.40.94. Let us examine the l2index on the agent introspect for ff:ff:ff:ff:ff:ff
+From the topology, 40.40.40.3 is hosted on compute 192.168.40.94. Let us examine the l2index of Red VRF on the agent introspect for ff:ff:ff:ff:ff:ff
+
+<img width="1661" alt="ff_route" src="https://user-images.githubusercontent.com/16658725/61868073-3ec81a80-aef6-11e9-8436-ee27d2f8ab6d.png">
+
+As you see, the VNI programmed for this is 7 and we have composite NH programmed by the agent and the recipients of this broadcast will be 
+
+* 2.2.2.241
+* 2.2.2.243
+* 192.168.40.87
+
+### On 2.2.2.241
+
+Contrail on discovery has automatically created bd-7 and has tagged VNI 7 to it. 
+
+```
+set groups __contrail_overlay_evpn_gateway__ vlans bd-7 vlan-id none
+set groups __contrail_overlay_evpn_gateway__ vlans bd-7 l3-interface irb.7
+set groups __contrail_overlay_evpn_gateway__ vlans bd-7 vxlan vni 7
+
+{master:0}
+root@QFX10002-241> show vlans bd-7  
+
+Routing instance        VLAN name             Tag          Interfaces
+default-switch          bd-7                  none     
+                                                           vtep.32769*
+                                                           vtep.32770*
+                                                           vtep.32771*
+
+```
+
+### On 2.2.2.243
+
+```
+set groups __contrail_overlay_evpn_access__ vlans bd-7 interface xe-0/0/4:0.0
+set groups __contrail_overlay_evpn_access__ vlans bd-7 vxlan vni 7
+
+root@QFX5200-243> show vlans bd-7 
+
+Routing instance        VLAN name             Tag          Interfaces
+default-switch          bd-7                  NA       
+                                                           esi.1750*
+                                                           vtep.32769*
+                                                           vtep.32770*
+                                                           vtep.32771*
+                                                           xe-0/0/4:0.0*
+```
+
+It should be noted that BMS 40.40.40.100 is hanging from xe-0/0/4:0.0 of the Leaf switch and hence it gets the ARP request from the VM and it answers the ARP request with its own MAC address. 
+
+```
+root@emcendpoint:~# tcpdump -nnei p2p1 arp
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on p2p1, link-type EN10MB (Ethernet), capture size 65535 bytes
+
+12:59:20.976220 02:28:9c:44:bf:85 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 40.40.40.100 tell 40.40.40.3, length 46
+12:59:20.976236 3c:fd:fe:ce:e8:18 > 02:28:9c:44:bf:85, ethertype ARP (0x0806), length 42: Reply 40.40.40.100 is-at 3c:fd:fe:ce:e8:18, length 28
+```
+
+### On 192.168.40.87
+
+```
+(vrouter-agent)[root@contrail87 /]$ vxlan --get 7
+VXLAN Table
+
+ VNID    NextHop
+----------------
+      7    41
+(vrouter-agent)[root@contrail87 /]$ nh --get 41
+Id:41         Type:Vrf_Translate  Fmly:AF_BRIDGE  Rid:0  Ref_cnt:3          Vrf:4
+              Flags:Valid, Etree Root, 
+              Vrf:4
+
+(vrouter-agent)[root@contrail87 /]$ rt --dump 4 --family bridge
+Flags: L=Label Valid, Df=DHCP flood, Mm=Mac Moved, L2c=L2 Evpn Control Word, N=New Entry, Ec=EvpnControlProcessing
+vRouter bridge table 0/4
+Index       DestMac                  Flags           Label/VNID      Nexthop           Stats
+61424       0:0:5e:1:0:1               LDf                    7           40               0
+71300       2:0:0:0:0:2                 Df                    -           12               0
+100024      2:0:0:0:0:1                 Df                    -           12               0
+120444      3c:fd:fe:ce:e8:18          LDf                    7           39               0
+163564      2:28:9c:44:bf:85           LDf                    7           43               0
+190392      e4:fc:82:94:4d:14          LDf                    7           40               0
+196364      0:0:5e:0:1:0                Df                    -            3               0
+202232      14:2:ec:32:47:d9            Df                    -            3               0
+206596      ff:ff:ff:ff:ff:ff          LDf                    7           53              55
+
+(vrouter-agent)[root@contrail87 /]$ nh --get 55
+Id:55         Type:Tunnel         Fmly: AF_INET  Rid:0  Ref_cnt:1          Vrf:0
+              Flags:Valid, MPLSoMPLSoGRE, Etree Root, 
+              Oif:0 Len:14 Data:14 02 ec 31 66 2d 14 02 ec 32 47 d9 08 00 
+              Sip:192.168.40.87 Dip:192.168.40.94 Transport Label:3
+```
+
+VM now has the MAC address of 40.40.40.100 which is 3c:fd:fe:ce:e8:18.
+
+## Once we know the dmac, we will do a look-up on the l2index of Red VRF table on agent introspect. 
+
 
 
