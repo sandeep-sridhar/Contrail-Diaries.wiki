@@ -285,7 +285,7 @@ set routing-options static route 2.2.2.241/32 next-hop 192.168.90.1
 
 ## MAC Learning on VM 40.40.40.3 when the BMS 40.40.40.100 is pinged.
 
-From the topology, 40.40.40.3 is hosted on compute 192.168.40.94. Let us examine the l2index of Red VRF on the agent introspect for ff:ff:ff:ff:ff:ff
+From the topology, 40.40.40.3 is hosted on compute 192.168.40.94. Let us examine the l2index of Red VRF on the agent for ff:ff:ff:ff:ff:ff
 
 <img width="1661" alt="ff_route" src="https://user-images.githubusercontent.com/16658725/61868073-3ec81a80-aef6-11e9-8436-ee27d2f8ab6d.png">
 
@@ -380,7 +380,7 @@ Id:55         Type:Tunnel         Fmly: AF_INET  Rid:0  Ref_cnt:1          Vrf:0
 
 VM now has the MAC address of 40.40.40.100 which is 3c:fd:fe:ce:e8:18.
 
-## Once we know the dmac, we will do a look-up on the l2index of Red VRF table on agent introspect. 
+## Once we know the dmac, we will do a look-up on the l2index of Red VRF table on agent. 
 
 <img width="1671" alt="dmac_learnt" src="https://user-images.githubusercontent.com/16658725/61869420-36251380-aef9-11e9-8536-b91d421105de.png">
 
