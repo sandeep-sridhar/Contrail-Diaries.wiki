@@ -382,5 +382,28 @@ VM now has the MAC address of 40.40.40.100 which is 3c:fd:fe:ce:e8:18.
 
 ## Once we know the dmac, we will do a look-up on the l2index of Red VRF table on agent introspect. 
 
+<img width="1671" alt="dmac_learnt" src="https://user-images.githubusercontent.com/16658725/61869420-36251380-aef9-11e9-8536-b91d421105de.png">
+
+As seen from the above, DIP is 2.2.2.243 which is the leaf connected to the bare-metal server. 
+
+```
+root@QFX5200-243> show ethernet-switching table 
+
+MAC flags (S - static MAC, D - dynamic MAC, L - locally learned, P - Persistent static
+           SE - statistics enabled, NM - non configured MAC, R - remote PE MAC, O - ovsdb MAC)
+
+
+Ethernet switching table : 4 entries, 4 learned
+Routing instance : default-switch
+   Vlan                MAC                 MAC      Logical                Active
+   name                address             flags    interface              source
+   bd-7                00:00:5e:01:00:01   DR       esi.1750               05:00:00:fc:00:00:00:00:07:00 
+   bd-7                02:28:9c:44:bf:85   D        vtep.32769             192.168.40.94                 
+   bd-7                3c:fd:fe:ce:e8:18   D        xe-0/0/4:0.0         
+   bd-7                e4:fc:82:94:4d:14   D        vtep.32771             2.2.2.241                     
+
+```
+
+With this the ICMP echo request is sent out of xe-0/0/4:0.0 to the bare-metal server. 
 
 
