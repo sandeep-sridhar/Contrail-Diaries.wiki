@@ -157,6 +157,7 @@ set interfaces lo0 unit 0 family inet address 2.2.2.241/32
 set routing-options static route 0.0.0.0/0 next-hop 10.204.74.254
 set routing-options static route 192.168.40.0/24 next-hop 192.168.80.1
 set routing-options static route 2.2.2.243/32 next-hop 192.168.80.1
+
 ```
 
 ## Configuration on QFX5200-243 
@@ -279,4 +280,11 @@ set interfaces lo0 unit 0 family inet address 2.2.2.243/32
 set routing-options static route 0.0.0.0/0 next-hop 10.204.74.254
 set routing-options static route 192.168.40.0/24 next-hop 192.168.90.1
 set routing-options static route 2.2.2.241/32 next-hop 192.168.90.1
+
 ```
+
+## MAC Learning on VM 40.40.40.3 when the BMS 40.40.40.100 is pinged.
+
+From the topology, 40.40.40.3 is hosted on compute 192.168.40.94. Let us examine the l2index on the agent introspect for ff:ff:ff:ff:ff:ff
+
+
