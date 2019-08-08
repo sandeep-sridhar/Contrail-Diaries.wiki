@@ -958,13 +958,13 @@ Last login: Tue Jun 18 20:25:17 EDT 2019 on pts/1
 
 
 (undercloud) [stack@queensa ~]$ openstack overcloud container image prepare \
-> --push-destination=192.168.24.1:8787  \
-> --tag-from-label {version}-{release} \
-> --output-images-file ~/local_registry_images.yaml  \
-> --namespace=registry.access.redhat.com/rhosp13  \
-> --prefix=openstack-  \
-> --tag-from-label {version}-{release}  \
-> --output-env-file ~/overcloud_images.yaml
+ --push-destination=192.168.24.1:8787  \
+ --tag-from-label {version}-{release} \
+ --output-images-file ~/local_registry_images.yaml  \
+ --namespace=registry.access.redhat.com/rhosp13  \
+ --prefix=openstack-  \
+ --tag-from-label {version}-{release}  \
+ --output-env-file ~/overcloud_images.yaml
 container_images:
 - imagename: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-72.1557945120
   push_destination: 192.168.24.1:8787
