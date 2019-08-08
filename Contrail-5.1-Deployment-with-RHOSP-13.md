@@ -556,7 +556,7 @@ The reason is:
 In case if you see this error as an output of virt-install command above, that means, you have not followed the BIOS settings that was suggested previously. Please follow the BIOS settings snapshot and re-run the virt-install command for successful completion. 
 
 ```
-[root@contrail132 images]# virt-start queensa
+[root@contrail132 images]# virsh start queensa
 
 [root@contrail132 images]# virsh list
  Id    Name                           State
