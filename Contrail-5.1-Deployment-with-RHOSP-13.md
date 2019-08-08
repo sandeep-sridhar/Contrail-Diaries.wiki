@@ -1550,6 +1550,13 @@ Note: The MAC address of dpdk-computes are eno3 MAC addresses which is orange li
 {u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:contrail-controller,boot_option:local'}
 {u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:contrail-controller,boot_option:local'}
 
+```
+
+### Add this iptable rule in all controllers:
+
+```
+iptables -I INPUT 1 -i eno1 -p udp -j ACCEPT
+
 
 for node in $(openstack baremetal node list -c UUID -f value) ; do
   openstack baremetal node manage $node
@@ -1572,6 +1579,19 @@ Note: Verify that all 6 VMs have moved into manageable state.
 | d9895408-9646-4985-8b84-88f4831c5f15 | contrail-controller_3 | None          | power off   | available          | False       |
 +--------------------------------------+-----------------------+---------------+-------------+--------------------+-------------+
 (undercloud) [stack@queensa ~]$ 
+
+(undercloud) [stack@queensa ~]$ openstack baremetal node list
++--------------------------------------+-----------------------+---------------+-------------+--------------------+-------------+
+| UUID                                 | Name                  | Instance UUID | Power State | Provisioning State | Maintenance |
++--------------------------------------+-----------------------+---------------+-------------+--------------------+-------------+
+| 5758dfb0-377f-4621-8886-d60ac1b0be4d | control_1             | None          | power on    | manageable         | False       |
+| 9b7bfba8-7a28-44d2-b850-0a99baf059f9 | control_2             | None          | power on    | manageable         | False       |
+| 85e2040b-fc50-431c-8302-81aef097b37f | control_3             | None          | power on    | manageable         | False       |
+| 31383b5a-b4e3-4ee4-9b64-cd948e7c4b1e | contrail-controller_1 | None          | power on    | manageable         | False       |
+| 39404155-39f9-462d-b332-cbf5f3176607 | contrail-controller_2 | None          | power on    | manageable         | False       |
+| c229215e-6230-4695-8426-eb3eddbba181 | contrail-controller_3 | None          | power on    | manageable         | False       |
++--------------------------------------+-----------------------+---------------+-------------+--------------------+-------------+
+(undercloud) [stack@queensa ~]$
 
 ```
 
