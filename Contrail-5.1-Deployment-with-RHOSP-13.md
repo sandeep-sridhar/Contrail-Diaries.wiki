@@ -597,7 +597,7 @@ undercloud_ip=`virsh domifaddr ${undercloud_name} | grep ipv4 | awk '{print $4}'
 #### Now, get into undercloud VM
 
 ```
-[root@contrail132 images]# ssh-copy-id ${undercloud_ip}
+[root@contrail132 images]# ssh ${undercloud_ip}
 password:contrail
 
 [root@queensa ~]# undercloud_name=`hostname -s`
