@@ -412,6 +412,16 @@ virbr0-nic: flags=4098<BROADCAST,MULTICAST>  mtu 1500
 #### Now create openvswitch bridges br0 and br1 and associate eno4 to br0. See the topology for vlan configuration etc. 
 
 ```
+[root@contrail132 ~]# /usr/share/openvswitch/scripts/ovs-ctl start
+/etc/openvswitch/conf.db does not exist ... (warning).
+Creating empty database /etc/openvswitch/conf.db           [  OK  ]
+Starting ovsdb-server                                      [  OK  ]
+system ID not configured, please use --system-id ... failed!
+Configuring Open vSwitch system IDs                        [  OK  ]
+Inserting openvswitch module                               [  OK  ]
+Starting ovs-vswitchd                                      [  OK  ]
+Enabling remote OVSDB managers                             [  OK  ]
+
 
 [root@contrail132 ~]# ovs-vsctl add-br br0
 [root@contrail132 ~]#
