@@ -1094,6 +1094,7 @@ It takes 30-60 minutes for the above command to complete.
 Note: Use a tag from the above to generate /tmp/contrail_container
 
 ```
+(undercloud) [stack@queensa ~]$ cd /home/stack/tripleo-heat-templates/tools/contrail
 (undercloud) [stack@queensa contrail]$  ./import_contrail_container.sh -f /tmp/contrail_container -r hub.juniper.net/contrail -u username -p password -t 5.1.0-0.38-rhel-queens
 Login Succeeded
 Written /tmp/contrail_container
