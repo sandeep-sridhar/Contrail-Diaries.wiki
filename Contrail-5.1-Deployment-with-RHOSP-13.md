@@ -1634,10 +1634,26 @@ Note: ipmi_user and ipmi_password here is BMC username and password for the comp
 (undercloud) [stack@queensa ~]$ for i in `openstack baremetal node list -c UUID -f value`; do
    openstack baremetal node show $i -c properties -f value
  done
+
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:control,boot_option:local'}
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:control,boot_option:local'}
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:control,boot_option:local'}
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:contrail-controller,boot_option:local'}
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:contrail-controller,boot_option:local'}
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:contrail-controller,boot_option:local'}
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:compute-dpdk,boot_option:local'}
+{u'memory_mb': 16348, u'cpu_arch': u'x86_64', u'local_gb': 100, u'cpus': 4, u'capabilities': u'profile:compute-dpdk,boot_option:local'}
  
 for node in $(openstack baremetal node list -c UUID -f value) ; do
   openstack baremetal node manage $node
 done
+
+The requested action "manage" can not be performed on node "5758dfb0-377f-4621-8886-d60ac1b0be4d" while it is in state "manageable". (HTTP 400)
+The requested action "manage" can not be performed on node "9b7bfba8-7a28-44d2-b850-0a99baf059f9" while it is in state "manageable". (HTTP 400)
+The requested action "manage" can not be performed on node "85e2040b-fc50-431c-8302-81aef097b37f" while it is in state "manageable". (HTTP 400)
+The requested action "manage" can not be performed on node "31383b5a-b4e3-4ee4-9b64-cd948e7c4b1e" while it is in state "manageable". (HTTP 400)
+The requested action "manage" can not be performed on node "39404155-39f9-462d-b332-cbf5f3176607" while it is in state "manageable". (HTTP 400)
+The requested action "manage" can not be performed on node "c229215e-6230-4695-8426-eb3eddbba181" while it is in state "manageable". (HTTP 400)
 
 ```
 
