@@ -1744,7 +1744,7 @@ Waiting for messages on queue 'tripleo' with no timeout.
 
 ```
 
-###Now, three files in tripleo-heat-templates must be modified.
+### Now, three files in tripleo-heat-templates must be modified.
 
 ```
 /home/stack/tripleo-heat-templates/environments/contrail/contrail-services.yaml
@@ -2118,7 +2118,7 @@ outputs:
 
 NOTE: If you need more customisations or the raw yaml files, please send an email to ssandeep@juniper.net
 
-###Create Flavours
+### Create Flavours
 
 ```
 or i in compute-dpdk \
