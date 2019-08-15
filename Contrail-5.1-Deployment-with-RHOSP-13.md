@@ -1788,8 +1788,8 @@ parameter_defaults:
   NeutronMetadataProxySharedSecret: secret
 #  enable public juniper registry
 #  ContrailRegistry: hub.juniper.net/contrail
-#  ContrailRegistryUser: JNPR-Customer200
-#  ContrailRegistryPassword: FSg0vLW^7oM#GZy8Ju*f
+#  ContrailRegistryUser: YYYYYYY
+#  ContrailRegistryPassword: XXXXXXXXX
 # enable insecure registry
   ContrailRegistryInsecure: true
   DockerInsecureRegistryAddress: 192.168.24.1:8787
