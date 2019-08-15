@@ -1677,13 +1677,13 @@ The requested action "manage" can not be performed on node "c229215e-6230-4695-8
 
 ```
 
-###Debugging commands for checking if ironic is working fine:
+### Debugging commands for checking if ironic is working fine:
 
 ```
 sudo journalctl -l -u openstack-ironic-inspector -u openstack-ironic-inspector-dnsmasq -u openstack-ironic-conductor –f
 ```
 
-###For checking if compute nodes are responding fine to ironic - root/contrail
+### For checking if compute nodes are responding fine to ironic - root/contrail
 ```
 (undercloud) [stack@queensa ~]$ ipmitool -I lanplus -H 10.219.106.135 -L ADMINISTRATOR -p 623 -U root -R 12 -N 5 -f /tmp/tmpidkihQ power status
 File /tmp/tmpidkihQ does not exist
@@ -1693,7 +1693,7 @@ Password:
 Chassis Power is off
 ```
 
-###For checking if contrail/openstack VMs are responding fine to ironic - ADMIN/ADMIN
+### For checking if contrail/openstack VMs are responding fine to ironic - ADMIN/ADMIN
 ```
 (undercloud) [stack@queensa ~]$ ipmitool -I lanplus -H 10.204.74.133 -L ADMINISTRATOR -p 16252 -U ADMIN -R 12 -N 5 -f /tmp/tmpidkihQ power status
 File /tmp/tmpidkihQ does not exist
@@ -1704,7 +1704,7 @@ Chassis Power is off
 (undercloud) [stack@queensa ~]$ 
 ```
 
-###Start introspect now - once all nodes are in manageable state
+### Start introspect now - once all nodes are in manageable state
 
 ```
 (undercloud) [stack@queensa ~]$ openstack overcloud node introspect --all-manageable --provide
