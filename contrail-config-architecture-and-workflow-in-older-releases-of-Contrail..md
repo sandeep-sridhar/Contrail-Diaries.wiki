@@ -1,6 +1,6 @@
 # contrail-config architecture and work flows in case of distributed systems. 
 
-Note: contrail-config architecture has evolved over releases with few components being deprecated (for e.g discovery, if-map etc). This is written keeping in mind R2.21.x which NTT production cloud is running. 
+Note: contrail-config architecture has evolved over releases with few components being deprecated (for e.g discovery, if-map etc). This is written keeping in mind R2.21.x. 
 
 The figure above shows two configuration nodes in HA with various sub-systems. 
 
