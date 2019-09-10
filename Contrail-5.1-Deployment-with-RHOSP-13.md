@@ -1555,7 +1555,7 @@ Note: The MAC address of dpdk-computes are eno3 MAC addresses which is orange li
 ### Add this iptable rule in all controllers:
 
 ```
-iptables -I INPUT 1 -i eno1 -p udp -j ACCEPT
+iptables -I INPUT 1 -i eno3 -p udp -j ACCEPT
 
 
 for node in $(openstack baremetal node list -c UUID -f value) ; do
